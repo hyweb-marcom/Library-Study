@@ -13,3 +13,9 @@
 - 三種長者的分法是工作假設，尚未經實測。
 - 照片與介面都是示意，不代表建議配置或實際產品畫面。
 - 頁面描述的 HyChat 功能是研究規劃，不代表目前產品已具備。
+
+## 下載資料
+
+- `downloads/site.zip`：網頁包，含網頁、流程圖與提案
+- `downloads/proposal.md`：研究提案（Markdown，公開版）
+- `downloads/proposal.pdf`：提案 PDF（公開版）

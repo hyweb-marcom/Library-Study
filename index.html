@@ -30,7 +30,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
 .skip:focus{left:.5rem;top:.5rem}
-.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem);position:relative;z-index:1}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem);position:relative;z-index:1}
 .aside{color:var(--soft);font-size:.875rem;line-height:1.8}
 
 /* header */
@@ -236,6 +236,7 @@ h3{font-weight:900;font-size:1.25rem;line-height:1.5;letter-spacing:.05em}
 .swap h3::before{content:"0" counter(s);font-family:var(--num);font-weight:700;font-size:1.25rem;letter-spacing:0;color:var(--teal)}
 .swap li:nth-child(2) h3::before{color:#C96A17}.swap li:nth-child(3) h3::before{color:#3F8A3D}
 .swap li:nth-child(4) h3::before{color:#BF4250}.swap li:nth-child(5) h3::before{color:#A98500}
+@media (min-width:84rem){.swap ul{grid-template-columns:repeat(3,1fr)}}
 .swap li p{font-size:.9375rem;line-height:1.8}
 @media (min-width:46rem){.swap ul{grid-template-columns:1fr 1fr}}
 
@@ -295,8 +296,24 @@ h3{font-weight:900;font-size:1.25rem;line-height:1.5;letter-spacing:.05em}
 .next li{counter-increment:k;display:flex;align-items:center;gap:1rem;background:var(--teal);color:#fff;border-radius:2.5rem;padding:.8rem 1.5rem .8rem 1rem;font-weight:700;line-height:1.6}
 .next li::before{content:counter(k);flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:#fff;color:var(--teal);font-family:var(--num);font-weight:700;display:grid;place-items:center;letter-spacing:0}
 
-footer{padding:2rem 0 3rem}
-footer p{font-size:.8125rem;line-height:1.8;color:var(--soft);border-top:1px solid var(--line);padding-top:1.5rem}
+footer{padding:clamp(3rem,6vw,5rem) 0 3rem;border-top:1px solid var(--line)}
+.foot{display:grid;gap:2.5rem}
+.foot h2{font-size:1.125rem;font-weight:900;line-height:1.5;margin:0 0 .8rem}
+.toc ol{counter-reset:t;columns:2;column-gap:1.5rem}
+.toc li{counter-increment:t;break-inside:avoid}
+.toc a{display:block;padding:.3rem 0;text-decoration:none;font-weight:500;font-size:.9375rem;line-height:1.6}
+.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--num);font-weight:600;font-size:.75rem;color:var(--soft);margin-right:.7em;letter-spacing:0}
+.toc a:hover{color:var(--teal)}
+.dl{margin-top:2rem}
+.dl ul{display:grid;gap:.5rem}
+.dl a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;background:var(--ink);color:#fff;border-radius:2rem;padding:.6rem 1.3rem;text-decoration:none;line-height:1.4}
+.dl a:hover{background:var(--teal)}
+.dl b{font-weight:700}
+.dl span{font-size:.75rem;opacity:.85;white-space:nowrap}
+.about .big{font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.4;letter-spacing:.06em;margin-bottom:.3rem}
+.about .tag{font-weight:500;margin-bottom:1.25rem}
+.about .note{font-size:.8125rem;line-height:1.9;color:var(--soft);max-width:44em}
+@media (min-width:58rem){.foot{grid-template-columns:22rem minmax(0,1fr);gap:4rem}}
 
 </style>
 </head>
@@ -358,11 +375,11 @@ footer p{font-size:.8125rem;line-height:1.8;color:var(--soft);border-top:1px sol
 <section class="band flow center tint" id="flow"><div class="wrap">
   <div class="head"><h2>系統流程</h2><p>圖書館服務在中心，HyChat 在外層，把長者接進來</p></div>
   <div class="sysbox">
-    <figure class="system"><svg viewBox="0 0 760 870" role="img" aria-label="系統流程圖：圖書館服務在中心，HyChat 在外層，高齡民眾從自己的手機、館內螢幕、家人代問、社區據點四個地方接觸到 HyChat，再被帶進圖書館服務"><defs><marker id="sys-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3A3532"/></marker></defs><circle cx="380" cy="470" r="250" class="ring"/><circle cx="380" cy="470" r="140" class="core"/><text x="380" y="120" text-anchor="middle" class="who">自己的手機</text><path d="M380 138V212" class="in" marker-end="url(#sys-a)"/><text x="380" y="842" text-anchor="middle" class="who">社區據點與活動現場</text><path d="M380 812V728" class="in" marker-end="url(#sys-a)"/><text x="54" y="462" text-anchor="middle" class="who">家人</text><text x="54" y="490" text-anchor="middle" class="who">代問</text><path d="M84 470H122" class="in" marker-end="url(#sys-a)"/><text x="706" y="462" text-anchor="middle" class="who">館內</text><text x="706" y="490" text-anchor="middle" class="who">螢幕</text><path d="M676 470H638" class="in" marker-end="url(#sys-a)"/><text x="244" y="338" text-anchor="middle" class="brand">HyChat</text><text x="380" y="276" text-anchor="middle" class="fn">語音問答</text><text x="380" y="302" text-anchor="middle" class="fs">用說的就能問</text><text x="380" y="658" text-anchor="middle" class="fn">主動提醒</text><text x="380" y="684" text-anchor="middle" class="fs">到期與開課前</text><text x="180" y="464" text-anchor="middle" class="fn">轉給館員</text><text x="180" y="490" text-anchor="middle" class="fs">答不了就接手</text><text x="578" y="464" text-anchor="middle" class="fn">無障礙</text><text x="578" y="490" text-anchor="middle" class="fs">大字與朗讀</text><path d="M370 320h20l-10 16z M370 620h20l-10 -16z M230 460v20l16 -10z M530 460v20l-16 -10z" class="tip"/><text x="380" y="424" text-anchor="middle" class="hub">圖書館服務</text><text x="380" y="460" text-anchor="middle" class="item">借閱與館藏</text><text x="380" y="488" text-anchor="middle" class="item">六個內容主題</text><text x="380" y="516" text-anchor="middle" class="item">五個交流主題</text><text x="380" y="544" text-anchor="middle" class="item">館員帶領的活動</text></svg></figure>
+    <figure class="system"><svg viewBox="0 0 760 870" role="img" aria-label="系統流程圖：圖書館服務在中心，HyChat 在外層，高齡民眾從自己的手機、館內螢幕、家人代問、社區據點四個地方接觸到 HyChat，再被帶進圖書館服務"><defs><marker id="sys-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3A3532"/></marker></defs><circle cx="380" cy="470" r="250" class="ring"/><circle cx="380" cy="470" r="140" class="core"/><text x="380" y="120" text-anchor="middle" class="who">自己的手機</text><path d="M380 138V212" class="in" marker-end="url(#sys-a)"/><text x="380" y="842" text-anchor="middle" class="who">社區據點與活動現場</text><path d="M380 812V728" class="in" marker-end="url(#sys-a)"/><text x="54" y="462" text-anchor="middle" class="who">家人</text><text x="54" y="490" text-anchor="middle" class="who">代問</text><path d="M84 470H122" class="in" marker-end="url(#sys-a)"/><text x="706" y="462" text-anchor="middle" class="who">館內</text><text x="706" y="490" text-anchor="middle" class="who">螢幕</text><path d="M676 470H638" class="in" marker-end="url(#sys-a)"/><text x="244" y="338" text-anchor="middle" class="brand">HyChat</text><text x="380" y="276" text-anchor="middle" class="fn">語音問答</text><text x="380" y="302" text-anchor="middle" class="fs">用說的就能問</text><text x="380" y="658" text-anchor="middle" class="fn">主動提醒</text><text x="380" y="684" text-anchor="middle" class="fs">到期與開課前</text><text x="180" y="464" text-anchor="middle" class="fn">轉給館員</text><text x="180" y="490" text-anchor="middle" class="fs">答不了就接手</text><text x="578" y="464" text-anchor="middle" class="fn">無障礙</text><text x="578" y="490" text-anchor="middle" class="fs">大字與朗讀</text><path d="M370 320h20l-10 16z M370 620h20l-10 -16z M230 460v20l16 -10z M530 460v20l-16 -10z" class="tip"/><text x="380" y="424" text-anchor="middle" class="hub">圖書館服務</text><text x="380" y="460" text-anchor="middle" class="item">借閱與館藏</text><text x="380" y="488" text-anchor="middle" class="item">六個內容主題</text><text x="380" y="516" text-anchor="middle" class="item">六個交流主題</text><text x="380" y="544" text-anchor="middle" class="item">館員帶領的活動</text></svg></figure>
     <ol class="layers3">
       <li><b>外圍</b><h3>高齡民眾</h3><p>從自己的手機、館內螢幕、家人代問、社區據點接觸到 HyChat。</p></li>
       <li><b>外層</b><h3>HyChat</h3><p>語音問答、無障礙、主動提醒、轉給館員。只負責把人接進來。</p></li>
-      <li><b>中心</b><h3>圖書館服務</h3><p>借閱與館藏、六個內容主題、五個交流主題、館員帶領的活動。</p></li>
+      <li><b>中心</b><h3>圖書館服務</h3><p>借閱與館藏、六個內容主題、六個交流主題、館員帶領的活動。</p></li>
     </ol>
   </div>
   <p class="part">走一遍：六個步驟</p>
@@ -387,7 +404,7 @@ footer p{font-size:.8125rem;line-height:1.8;color:var(--soft);border-top:1px sol
   <ul>
     <li><h3>HyChat，接上圖書館的服務</h3><div><p>用說的查館藏、借閱狀況與活動，幫忙報名與預約。到期與開課前主動提醒，只發給同意接收的人。</p><p class="how"><b>研究交出</b>知識分類架構、回答品質標準、題庫</p></div></li>
     <li><h3>無障礙，讓更多人用得了</h3><div><p>語音輸入與朗讀，符合政府的網站無障礙規範。服務長者，也服務身心障礙者。規範之外，再找不同狀況的長者實測。</p><p class="how"><b>研究交出</b>無障礙對話規格、實測數據</p></div></li>
-    <li><h3>新增的線上與線下服務</h3><div><p>六個內容主題讓長者有理由來，五個交流主題讓長者有東西留下來。</p><p class="how"><b>研究交出</b>服務願景藍圖、兩個交流主題的試做</p></div></li>
+    <li><h3>新增的線上與線下服務</h3><div><p>六個內容主題讓長者有理由來，六個交流主題讓長者有東西留下來。</p><p class="how"><b>研究交出</b>服務願景藍圖、兩個交流主題的試做</p></div></li>
   </ul></div>
 </div></section>
 
@@ -501,10 +518,11 @@ footer p{font-size:.8125rem;line-height:1.8;color:var(--soft);border-top:1px sol
 </div></section>
 
 <section class="band work staff swap split tint" id="swap"><div class="wrap">
-  <div class="head"><h2>交流主題</h2><p>五個主題，讓長者從聽的人變成說的人</p></div>
+  <div class="head"><h2>交流主題</h2><p>六個主題，讓長者從聽的人變成說的人</p></div>
   <p style="margin-bottom:2rem">作者是長者。HyChat 只聽寫與整理，不代寫。每個主題的終點，都是一場有人到場的活動。</p>
   <ul>
     <li><h3>我的故事我來寫</h3><div><p>用說的寫短篇小說、詩與散文。HyChat 聽寫、追問細節、整理段落，再唸給本人確認。</p><p class="how"><b>留下</b>作品集、朗讀會</p></div></li>
+    <li><h3>一起寫小說</h3><div><p>幾位長者接力，合寫同一篇小說。HyChat 記住前情、整理角色與時間線，把上一段唸給下一位聽。</p><p class="how"><b>留下</b>一本合著的小說、發表會</p></div></li>
     <li><h3>地方的記憶</h3><div><p>口述在地的歷史與生活，帶老照片來。HyChat 記錄、排出時間線，依口述畫出示意圖。</p><p class="how"><b>留下</b>展覽，收進圖書館的在地記憶</p></div></li>
     <li><h3>換我來教</h3><div><p>教一手絕活：料理、農事、手藝、台語俗諺。HyChat 整理成步驟卡與教材。</p><p class="how"><b>留下</b>長者自己開的課</p></div></li>
     <li><h3>祖孫做一本書</h3><div><p>孫子問，阿公阿嬤答。HyChat 出題、整理、配圖。</p><p class="how"><b>留下</b>一本家庭繪本</p></div></li>
@@ -637,9 +655,21 @@ footer p{font-size:.8125rem;line-height:1.8;color:var(--soft);border-top:1px sol
 
 </main>
 
-<footer><div class="wrap">
-  <p>討論稿，2026 年 12 月 27 日。照片與介面都是示意，不代表建議配置或實際產品畫面。頁面描述的 HyChat 功能是研究規劃，不代表目前產品已具備。服務流程是規劃中的情境。三種長者的分法是工作假設，尚未經實測。</p>
-</div></footer>
+<footer><div class="wrap"><div class="foot">
+  <div>
+    <nav class="toc" aria-label="研究案目錄"><h2>研究案目錄</h2><ol><li><a href="#origin">緣起</a></li><li><a href="#ahead">情境</a></li><li><a href="#vision">願景</a></li><li><a href="#flow">系統流程</a></li><li><a href="#tools">工具</a></li><li><a href="#ease">無障礙</a></li><li><a href="#themes">內容主題</a></li><li><a href="#swap">交流主題</a></li><li><a href="#shift">盲點</a></li><li><a href="#try">試做</a></li><li><a href="#backstage">AI 的角色</a></li><li><a href="#give">館員</a></li><li><a href="#road">一年成果</a></li><li><a href="#rules">原則</a></li><li><a href="#next">邀請</a></li></ol></nav>
+    <div class="dl"><h2>下載資料</h2><ul>
+      <li><a href="downloads/site.zip" download="高齡x圖書館服務-網頁包.zip"><b>網頁包</b><span>ZIP</span></a></li>
+      <li><a href="downloads/proposal.md" download="研究提案.md"><b>研究提案.md</b><span>Markdown</span></a></li>
+      <li><a href="downloads/proposal.pdf" download="提案.pdf"><b>提案 PDF</b><span>PDF</span></a></li>
+    </ul></div>
+  </div>
+  <div class="about">
+    <p class="big">高齡 × 圖書館服務</p>
+    <p class="tag">研究主題，討論稿</p>
+    <p class="note">討論稿，2026 年 12 月 27 日。照片與介面都是示意，不代表建議配置或實際產品畫面。頁面描述的 HyChat 功能是研究規劃，不代表目前產品已具備。服務流程是規劃中的情境。三種長者的分法是工作假設，尚未經實測。</p>
+  </div>
+</div></div></footer>
 <script>
 (function(){
   var kinds={
