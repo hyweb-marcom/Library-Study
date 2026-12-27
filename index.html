@@ -363,11 +363,29 @@ body.open .scrim{opacity:1;pointer-events:auto}
 }
 @media (prefers-reduced-motion:reduce){.side,.scrim,body.open .side{transition:none}}
 
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#F3F1EA;animation:ld-out .4s 8s forwards}
+.loader.done{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.loader svg{width:7.5rem;height:auto;overflow:visible}
+.loader svg g{transform-box:fill-box}
+.ld-b1,.ld-b2{transform-origin:20% 100%;animation:ld-pop 1.8s ease-in-out infinite}
+.ld-b2{animation-delay:.45s}
+.ld-s1,.ld-s2{transform-origin:50% 100%;animation:ld-rise 1.8s ease-in-out .2s infinite}
+.ld-s2{animation-delay:.65s}
+.ld-d{transform-origin:50% 50%;animation:ld-pulse 1.8s ease-in-out .9s infinite}
+@keyframes ld-pop{0%,60%,100%{transform:none}25%{transform:translateY(-5%) scale(1.1)}}
+@keyframes ld-rise{0%,60%,100%{transform:none}25%{transform:scaleY(.5)}}
+@keyframes ld-pulse{0%,60%,100%{transform:none}25%{transform:scale(1.45)}}
+@keyframes ld-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.loader svg g{animation:none}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內文</a>
 
+<div class="loader" id="loader" role="status" aria-label="載入中"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="ld-b1"><g fill="#5DA35A" style="mix-blend-mode:multiply"><rect x="8" y="28" width="112" height="74" rx="28.1"/><path d="M30.4 99 l-11.2 22.2 l31.4 -20.7z"/></g></g><g class="ld-b2"><g fill="#E9BF2B" style="mix-blend-mode:multiply"><rect x="82" y="82" width="92" height="60" rx="22.8"/><path d="M100.4 139 l-9.2 18.0 l25.8 -16.8z"/></g></g><g class="ld-d"><circle cx="162" cy="40" r="16" fill="#CF5560" style="mix-blend-mode:multiply"/></g><g class="ld-s1"><rect x="18" y="132" width="18" height="60" rx="5" fill="#16A19D" style="mix-blend-mode:multiply"/></g><g class="ld-s2"><rect x="40" y="120" width="18" height="72" rx="5" fill="#E5812B" style="mix-blend-mode:multiply"/></g></svg></div>
+<noscript><style>.loader{display:none}</style></noscript>
+<script>(function(){var el=document.getElementById('loader'),t0=Date.now();function hide(){setTimeout(function(){el.classList.add('done');},Math.max(0,700-(Date.now()-t0)));}if(document.readyState==='complete'){hide();}else{window.addEventListener('load',hide);}})();</script>
 <header class="bar">
   <a class="brand" href="#main"><span>高齡 × 圖書館服務<small>研究主題，討論稿</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side"><i></i><span class="sr">開啟選單</span></button>
