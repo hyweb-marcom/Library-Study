@@ -114,8 +114,7 @@ h3{font-weight:900;font-size:1.25rem;line-height:1.5;letter-spacing:.05em}
 .vision .wrap > p{font-size:.9375rem;line-height:1.85}
 
 /* 系統流程圖 */
-.sysbox{display:grid;gap:1rem;align-items:center;margin-bottom:.5rem}
-.system{background:#fff;border-radius:var(--r);padding:clamp(.5rem,2vw,1.25rem)}
+.sysbox{display:grid;gap:.75rem 1.75rem;align-items:center;background:#fff;border-radius:var(--r);padding:clamp(.75rem,2.5vw,1.75rem)}
 .system svg{display:block;width:100%;height:auto;font-family:var(--sans);letter-spacing:.03em}
 .system .ring{fill:var(--teal)}
 .system .core{fill:#fff}
@@ -129,15 +128,16 @@ h3{font-weight:900;font-size:1.25rem;line-height:1.5;letter-spacing:.05em}
 .system .hub{font-size:28px;font-weight:900}
 .system .item{font-size:19px;font-weight:500}
 @container (max-width:40rem){.system .fs{display:none}.system .fn{font-size:23px}.system .who{font-size:28px}.system .item{font-size:23px}.system .hub{font-size:31px}.system .brand{font-size:30px}}
-.layers3{display:grid;gap:.75rem}
-.layers3 li{background:#fff;border-radius:var(--r);padding:1.1rem 1.4rem 1.2rem}
-.layers3 b{font-size:.75rem;font-weight:700;color:#fff;background:var(--ink);border-radius:2rem;padding:.15rem .7rem;display:inline-block;line-height:1.6}
+.layers3 li{padding:.75rem 0;border-top:1px solid var(--line)}
+.layers3 li:first-child{border-top:0}
+.layers3 b{font-size:.6875rem;font-weight:700;color:#fff;background:var(--ink);border-radius:2rem;padding:.05rem .6rem;display:inline-block;line-height:1.6}
 .layers3 li:nth-child(2) b{background:var(--teal)}
-.layers3 li:nth-child(3) b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.layers3 h3{margin-top:.35rem}
-.layers3 p{font-size:.9375rem;line-height:1.8}
+.layers3 li:nth-child(3) b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.layers3 h3{font-size:1rem;margin-top:.25rem}
+.layers3 p{font-size:.8125rem;line-height:1.7;color:var(--soft)}
 .flow .part{margin-top:2.25rem;margin-bottom:1rem}
-@container (min-width:58rem){.sysbox{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.25rem}}
+.flow.split > .wrap > .part,.flow.split > .wrap > ol,.flow.split > .wrap > .loop,.flow.split > .wrap > .every,.flow.split > .wrap > .aside{grid-column:1 / -1}
+@container (min-width:50rem){.sysbox{grid-template-columns:minmax(0,1fr) 12.5rem}}
 
 /* 流程 */
 .flow .wrap > ol{display:grid;padding:.5rem 1.4rem 1rem}
@@ -429,7 +429,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   <p>研究只做一年。5 到 10 年是我們思考的情境，不是執行時程，也不是承諾。下面的每一項，都是要在這一年裡驗證的想法。</p>
 </div></section>
 
-<section class="band flow center tint" id="flow"><div class="wrap">
+<section class="band flow split tint" id="flow"><div class="wrap">
   <div class="head"><h2><span class="no">04.</span>系統流程</h2><p>圖書館服務在中心，HyChat 在外層，把長者接進來</p></div>
   <div class="sysbox">
     <figure class="system"><svg viewBox="0 0 760 870" role="img" aria-label="系統流程圖：圖書館服務在中心，HyChat 在外層，高齡民眾從自己的手機、館內螢幕、家人代問、社區據點四個地方接觸到 HyChat，再被帶進圖書館服務"><defs><marker id="sys-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3A3532"/></marker></defs><circle cx="380" cy="470" r="250" class="ring"/><circle cx="380" cy="470" r="140" class="core"/><text x="380" y="120" text-anchor="middle" class="who">自己的手機</text><path d="M380 138V212" class="in" marker-end="url(#sys-a)"/><text x="380" y="842" text-anchor="middle" class="who">社區據點與活動現場</text><path d="M380 812V728" class="in" marker-end="url(#sys-a)"/><text x="54" y="462" text-anchor="middle" class="who">家人</text><text x="54" y="490" text-anchor="middle" class="who">代問</text><path d="M84 470H122" class="in" marker-end="url(#sys-a)"/><text x="706" y="462" text-anchor="middle" class="who">館內</text><text x="706" y="490" text-anchor="middle" class="who">螢幕</text><path d="M676 470H638" class="in" marker-end="url(#sys-a)"/><text x="244" y="338" text-anchor="middle" class="brand">HyChat</text><text x="380" y="276" text-anchor="middle" class="fn">語音問答</text><text x="380" y="302" text-anchor="middle" class="fs">用說的就能問</text><text x="380" y="658" text-anchor="middle" class="fn">主動提醒</text><text x="380" y="684" text-anchor="middle" class="fs">到期與開課前</text><text x="180" y="464" text-anchor="middle" class="fn">轉給館員</text><text x="180" y="490" text-anchor="middle" class="fs">答不了就接手</text><text x="578" y="464" text-anchor="middle" class="fn">無障礙</text><text x="578" y="490" text-anchor="middle" class="fs">大字與朗讀</text><path d="M370 320h20l-10 16z M370 620h20l-10 -16z M230 460v20l16 -10z M530 460v20l-16 -10z" class="tip"/><text x="380" y="424" text-anchor="middle" class="hub">圖書館服務</text><text x="380" y="460" text-anchor="middle" class="item">借閱與館藏</text><text x="380" y="488" text-anchor="middle" class="item">六個內容主題</text><text x="380" y="516" text-anchor="middle" class="item">六個交流主題</text><text x="380" y="544" text-anchor="middle" class="item">館員帶領的活動</text></svg></figure>
