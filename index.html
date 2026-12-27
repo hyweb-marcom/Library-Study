@@ -364,7 +364,14 @@ body.open .scrim{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.side,.scrim,body.open .side{transition:none}}
 
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#F3F1EA;animation:ld-out .4s 8s forwards}
-.loader.done{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.loader.done{opacity:0;visibility:hidden;transition:opacity .45s ease .35s,visibility 0s .8s}
+.loader.done svg g{animation:ld-fly .6s cubic-bezier(.3,0,.15,1) forwards}
+.ld-b1{--x:-62px;--y:-52px;--r:-12deg}
+.ld-b2{--x:72px;--y:38px;--r:10deg}
+.ld-d{--x:58px;--y:-62px;--r:0deg;--s:1.4}
+.ld-s1{--x:-58px;--y:44px;--r:-20deg}
+.ld-s2{--x:-8px;--y:84px;--r:16deg}
+@keyframes ld-fly{from{transform:none}to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1))}}
 .loader svg{width:7.5rem;height:auto;overflow:visible}
 .loader svg g{transform-box:fill-box}
 .ld-b1,.ld-b2{transform-origin:20% 100%;animation:ld-pop 1.8s ease-in-out infinite}
@@ -376,7 +383,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 @keyframes ld-rise{0%,60%,100%{transform:none}25%{transform:scaleY(.5)}}
 @keyframes ld-pulse{0%,60%,100%{transform:none}25%{transform:scale(1.45)}}
 @keyframes ld-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.loader svg g{animation:none}}
+@media (prefers-reduced-motion:reduce){.loader svg g,.loader.done svg g{animation:none}.loader.done{transition:opacity .3s ease,visibility 0s .3s}}
 
 </style>
 </head>
