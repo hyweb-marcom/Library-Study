@@ -321,20 +321,21 @@ section[id]{scroll-margin-top:4.5rem}
 .side .close{align-self:flex-end;margin-bottom:-1rem}
 .side .close::before,.side .close::after{content:"";position:absolute;width:1.2rem;height:2px;background:#fff;transform:rotate(45deg)}
 .side .close::after{transform:rotate(-45deg)}
-.side{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(20rem,86vw);display:flex;flex-direction:column;gap:1.5rem;padding:1rem 1.25rem 1.5rem;overflow-y:auto;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.side{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(20rem,86vw);display:flex;flex-direction:column;gap:1.5rem;padding:1rem 1.25rem 1.5rem;overflow-y:auto;background:#fff;transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 body.open{overflow:hidden}
 body.open .side{transform:none;visibility:visible;transition:transform .25s ease}
 .scrim{position:fixed;inset:0;z-index:35;background:rgba(30,26,24,.5);opacity:0;pointer-events:none;transition:opacity .25s}
 body.open .scrim{opacity:1;pointer-events:auto}
 .side h2{font-size:.8125rem;font-weight:700;color:var(--soft);letter-spacing:.1em;margin:0 0 .5rem}
-.toc ol{counter-reset:t}
+.toc ol{counter-reset:t;display:grid;gap:.3rem}
 .toc li{counter-increment:t}
 .toc a{display:flex;align-items:baseline;gap:.7em;padding:.36rem .7rem;margin:0 -.7rem;border-radius:2rem;text-decoration:none;font-weight:500;font-size:1rem;line-height:1.5}
 .toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--num);font-weight:600;font-size:.75rem;color:var(--soft);letter-spacing:0}
-.toc a:hover{background:#fff}
-.toc a[aria-current="true"]{background:#fff;color:var(--teal);font-weight:900}
+.toc a:hover{background:var(--paper)}
+.toc a[aria-current="true"]{background:var(--sage);color:var(--teal);font-weight:900}
 .toc a[aria-current="true"]::before{color:var(--teal)}
-.dl{margin-top:auto;padding-top:.5rem}
+.dl{margin-top:auto;position:sticky;bottom:0;background:#fff;padding:1rem 0 1.5rem;border-top:1px solid var(--line)}
+.side{padding-bottom:0 !important}
 .dl ul{display:grid;gap:.45rem}
 .dl a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;background:var(--ink);color:#fff;border-radius:2rem;padding:.5rem 1.2rem;text-decoration:none;line-height:1.4;font-size:.9375rem}
 .dl a:hover{background:var(--teal)}
@@ -344,9 +345,9 @@ body.open .scrim{opacity:1;pointer-events:auto}
   .bar,.scrim,.side .close{display:none}
   .side{transform:none;visibility:visible;transition:none;width:16.5rem;padding:1.75rem 1.5rem 1.5rem;border-right:1px solid var(--line);gap:1.75rem}
   .side .brand{font-size:1.1875rem}
-  .toc a{font-size:.9375rem;padding:.17rem .7rem}
+  .toc a{font-size:.9375rem;padding:.3rem .7rem}
   .dl a{min-height:2.5rem;padding:.35rem 1.1rem}
-  .side{gap:1.4rem}
+  .side{gap:2rem}
   .page{margin-left:16.5rem;padding-top:1.5rem}
   section[id]{scroll-margin-top:0}
   body.open{overflow:auto}
@@ -479,9 +480,9 @@ body.open .scrim{opacity:1;pointer-events:auto}
 
   <div class="cards">
   <article class="kind theme">
-    <figure class="mock" role="img" aria-label="介面示意：健康樂活的大字圖卡，標題是看診前準備三件事，下方有唸給我聽與字再大一點兩個按鈕">
+    <figure class="mock" role="img" aria-label="介面示意：日常保健的大字圖卡，標題是看診前準備三件事，下方有唸給我聽與字再大一點兩個按鈕">
       <div class="screen" aria-hidden="true">
-        <p class="top">健康樂活｜大字圖卡</p>
+        <p class="top">日常保健｜大字圖卡</p>
         <p class="h">看診前，準備三件事</p>
         <ol><li>帶健保卡，和現在吃的藥</li><li>把想問的事先寫下來</li><li>請家人陪，或把醫師的話記下來</li></ol>
         <div class="acts"><span>唸給我聽</span><span class="alt">字再大一點</span></div>
@@ -490,7 +491,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
     </figure>
     <div>
       <span class="idx">1</span>
-      <h3>健康樂活</h3>
+      <h3>日常保健</h3>
       <p class="say">把看不懂的健康資訊，變成看得懂、用得上的日常。</p>
       <dl><dt>主題</dt><dd>看懂健檢報告、就醫前的準備、防跌與肌力、睡眠與情緒、照顧者喘息</dd><dt>線下</dt><dd>講座、肌力共學、健康資訊諮詢角</dd><dt>線上</dt><dd>短影音、語音問答，導向可信來源</dd><dt>AI 呈現</dt><dd>大字圖卡、情境插圖、語音版</dd></dl>
     </div>
@@ -716,8 +717,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 (function(){
   var kinds={
     a:{name:'熟手型',say:'線上線下都自在。可以是學員，也可以是講師與志工。',v:'第二人生、深度閱讀、在地文化',p:'開課、帶讀書會、當志工',h:'線上讀書會、課程回放、AI 入門'},
-    b:{name:'淺用型',say:'願意學，需要有人帶著做第一次。',v:'數位生活、健康樂活、在地文化',p:'手機門診、數位代辦櫃檯、共學',h:'逐步教學與練習場，回家複習'},
-    c:{name:'受限型',say:'不必上線，也應該被服務到。',v:'陪伴與連結、有聲共讀、健康樂活',p:'外展、送書到府、志工陪讀',h:'由家人或照顧者代為參加'}
+    b:{name:'淺用型',say:'願意學，需要有人帶著做第一次。',v:'數位生活、日常保健、在地文化',p:'手機門診、數位代辦櫃檯、共學',h:'逐步教學與練習場，回家複習'},
+    c:{name:'受限型',say:'不必上線，也應該被服務到。',v:'陪伴與連結、有聲共讀、日常保健',p:'外展、送書到府、志工陪讀',h:'由家人或照顧者代為參加'}
   };
   var form=document.getElementById('quiz'),msg=document.getElementById('msg'),box=document.getElementById('result');
   function set(id,t){document.getElementById(id).textContent=t;}
